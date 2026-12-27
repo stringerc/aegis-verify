@@ -4,9 +4,28 @@
 [![CNSA 2.0 Ready](https://img.shields.io/badge/Aegis_CNSA_2.0-1H_2027_READY-0ea5e9?style=for-the-badge&logo=shield&logoColor=white)](https://stringerc.github.io/aegis-verify)
 [![Zero Dependencies](https://img.shields.io/badge/deps-0_runtime-a855f7?style=for-the-badge)](#)
 
+<p align="center">
+  <a href="https://stringerc.github.io/aegis-verify">
+    <img src="./docs/og-card.png" alt="Aegis Verify - Local NSA Step-1 CBOM Scanner and AI Agent Security Firewall" width="100%" />
+  </a>
+</p>
+
 > **Zero-dependency MIT pre-sign firewall, NSA Step-1 CBOM + GhostAction CI scanner, offline RFC-9162 Merkle proof verifier, and NSA CNSA 2.0 Category-5 (`ML-KEM-1024` + `ML-DSA-87` + zero-lattice `SLH-DSA-SHA2-256f`) Clearinghouse SDK for AI agents.**
 
 **[Launch Interactive 6-Level "Break Aegis" Red-Team CTF & Live Browser CBOM Scanner →](https://stringerc.github.io/aegis-verify)**
+
+---
+
+## Real-World OSS `--scan-cbom` Benchmarks (Measured Dec 27, 2026)
+
+Reproducible locally with `node cli.mjs --scan-cbom <repo> --max-files 400`:
+
+| Repository (400-file shallow scan) | CNSA 2.0 Score | Critical | High | Primary Debt Detected |
+| :--- | :---: | :---: | :---: | :--- |
+| `modelcontextprotocol/servers` | **15/100** | 16 | 0 | `GhostAction` CI triggers (`pull_request_target` / unpinned actions in `.github/workflows/dco.yml`, etc.) |
+| `modelcontextprotocol/typescript-sdk` | **15/100** | 10 | 4 | Unpinned secrets workflow (`.github/workflows/claude.yml`) + legacy `RS256` examples |
+| `vercel/ai` | **25/100** | 5 | 0 | `pull_request_target` workflows + legacy `RSA` OAuth reference |
+| `stringerc/aegis-verify` (self-scan) | **100/100** | 0 | 0 | Zero-secret `contents: read` CI + CNSA 2.0 compliant |
 
 ---
 
