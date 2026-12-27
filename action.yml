@@ -1,0 +1,40 @@
+name: 'Aegis Sovereign · CNSA 2.0 & AI Security Scan'
+description: 'Zero-secret, read-only offline scanner catching 1H-2027 PQC/RSA/ECC debt, GhostAction CI hijacks, Web3 hot keys, and prompt-injection blind-signing risks.'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  target-dir:
+    description: 'Directory to scan for legacy crypto, GhostAction workflow risks, and PQC readiness'
+    required: false
+    default: '.'
+  fail-on-critical:
+    description: 'Fail CI step if any CRITICAL finding is detected (true | false)'
+    required: false
+    default: 'true'
+
+outputs:
+  score:
+    description: 'CNSA 2.0 Readiness Score (0-100)'
+    value: ${{ steps.run_aegis.outputs.score }}
+  critical-count:
+    description: 'Count of CRITICAL findings'
+    value: ${{ steps.run_aegis.outputs.critical_count }}
+  compliant:
+    description: 'Whether repo meets 1H-2027 zero-critical readiness (true | false)'
+    value: ${{ steps.run_aegis.outputs.compliant }}
+  badge-url:
+    description: 'Shields.io badge URL for README embedding'
+    value: ${{ steps.run_aegis.outputs.badge_url }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run zero-secret offline Aegis Sovereign scan
+      id: run_aegis
+      shell: bash
+      run: |
+        node "${{ github.action_path }}/format-pr-comment.mjs" \
+          --scan "${{ inputs.target-dir }}" \
+          --fail-on-critical "${{ inputs.fail-on-critical }}"
